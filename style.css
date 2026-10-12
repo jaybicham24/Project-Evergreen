@@ -11,7 +11,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Poppins',sans-serif;color:var(--coffee);background:#F7E0CC url('assets/images/sunset.jpg') center top/cover no-repeat;line-height:1.6;overflow-x:hidden}
+body{font-family:'Poppins',sans-serif;color:var(--coffee);background:#F7E0CC url('assets/images/sunset.jpeg') center top/cover no-repeat;line-height:1.6;overflow-x:hidden}
 body::after{
   content:"";
   position:;
@@ -116,7 +116,7 @@ body::before{
   z-index:-2;
 
   background:
-    url("assets/images/sunset.jpg")
+    url("assets/images/sunset.jpeg")
     center center / cover no-repeat;
 
   transform:translate3d(0,0,0) scale(1.08);
