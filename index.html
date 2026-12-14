@@ -15,7 +15,7 @@
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
@@ -58,21 +58,7 @@
     <span class="heart heart-7">♥</span>
 </div>
 
-<nav class="navbar">
-    <div class="logo">
-        P <span class="heart">♥</span> C
-    </div>
-
-    <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#programme">Programme</a>
-        <a href="#venue">Venue</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#qr">QR</a>
-    </div>
-</nav>
-
-    <section class="hero" id="home">
+<section class="hero" id="home">
 
             <div class="botanical botanical-left">
     <img src="assets/floral/top-left.svg" alt="" aria-hidden="true">
@@ -119,15 +105,11 @@
         SATURDAY • 26 DECEMBER 2026
     </p>
 
-    <h1>
-
-        Paul
-
-        <span>&</span>
-
-        Comfort
-
-    </h1>
+   <h1 class="couple-names">
+    Paul
+    <span>&</span>
+    Comfort
+</h1>
 
     <p class="subtitle">
 
@@ -229,8 +211,6 @@
 
     <div class="prelude-cards">
 
-       <div class="prelude-cards">
-
     <!-- CARD 01 -->
     <div class="prelude-card">
         <div class="prelude-image photo-carousel" data-carousel="beginning">
@@ -309,10 +289,12 @@
     <div class="prelude-card">
         <div class="prelude-image photo-carousel" data-carousel="promise">
 
-            <div class="carousel-coming-soon">
-                <span>♥</span>
-                <p>MORE MEMORIES<br>COMING SOON</p>
-            </div>
+            <img src="assets/images/couple-formal.jpeg" alt="Paul and Comfort" class="carousel-photo active">
+            <img src="assets/images/couple-closeup.jpeg" alt="Paul and Comfort" class="carousel-photo">
+
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo">‹</button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Next photo">›</button>
+            <div class="carousel-dots"></div>
 
             <div class="carousel-label">
                 THE PROMISE
@@ -381,93 +363,71 @@
 
             <div class="programme-item">
                 <span>01</span>
-                <p>Prelude</p>
+                <p>Processional Hymn — Band</p>
             </div>
 
             <div class="programme-item">
                 <span>02</span>
-                <p>Processional</p>
+                <p>Call to Worship</p>
             </div>
 
             <div class="programme-item">
                 <span>03</span>
-                <p>Opening Prayer</p>
+                <p>Opening Hymn — Band</p>
             </div>
 
-            <div class="programme-item">
+            <div class="programme-item highlight">
                 <span>04</span>
-                <p>Welcome Address</p>
+                <p>Declaration, Charge &amp; Solemnization</p>
             </div>
 
             <div class="programme-item">
                 <span>05</span>
-                <p>Congregational Hymn</p>
+                <p>Signing of the Marriage Register</p>
             </div>
 
-            <div class="programme-item">
+            <div class="programme-item has-sub">
                 <span>06</span>
-                <p>Scripture Reading</p>
+                <div>
+                    <p>Special Ministration</p>
+                    <ul class="programme-sub">
+                        <li>a. Choir G2J</li>
+                        <li>b. Miriams G2J</li>
+                        <li>c. Levites G2J</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="programme-item">
                 <span>07</span>
-                <p>Ministration</p>
+                <p>Sermon</p>
             </div>
 
             <div class="programme-item">
                 <span>08</span>
-                <p>Charge to the Couple</p>
+                <p>Acknowledgment of Special Guests</p>
             </div>
 
-            <div class="programme-item highlight">
+            <div class="programme-item">
                 <span>09</span>
-                <p>Exchange of Vows</p>
+                <p>Thanksgiving Offering — Band</p>
             </div>
 
-            <div class="programme-item highlight">
+            <div class="programme-item">
                 <span>10</span>
-                <p>Exchange of Rings</p>
+                <p>Vote of Thanks &amp; Announcements</p>
             </div>
 
             <div class="programme-item">
                 <span>11</span>
-                <p>Pronouncement of Marriage</p>
+                <p>Closing Prayer &amp; Recession</p>
             </div>
 
             <div class="programme-item">
                 <span>12</span>
-                <p>Signing of the Marriage Register</p>
+                <p>Recessional Hymn</p>
             </div>
 
-            <div class="programme-item">
-                <span>13</span>
-                <p>Presentation of the Couple</p>
-            </div>
-
-            <div class="programme-item">
-                <span>14</span>
-                <p>Thanksgiving / Offering</p>
-            </div>
-
-            <div class="programme-item">
-                <span>15</span>
-                <p>Announcements</p>
-            </div>
-
-            <div class="programme-item">
-                <span>16</span>
-                <p>Vote of Thanks</p>
-            </div>
-
-            <div class="programme-item">
-                <span>17</span>
-                <p>Closing Prayer</p>
-            </div>
-
-            <div class="programme-item">
-                <span>18</span>
-                <p>Recessional</p>
-            </div>
 
         </div>
 
@@ -750,10 +710,6 @@
             <span>✦</span>
         </div>
 
-        <img src="assets/images/11.jpeg"
-     alt="Paul and Comfort"
-     class="story-couple-photo">
-
         <div class="story-opening">
             <p>
                 Some stories begin with a moment.
@@ -773,6 +729,17 @@
                         Somewhere along the way, two hearts
                         found a reason to keep choosing each other.
                     </p>
+                    <div class="photo-carousel story-card-carousel" data-interval="6000">
+
+                        <img src="assets/images/11.jpeg" alt="Paul and Comfort" class="carousel-photo active">
+                        <img src="assets/images/couple-formal.jpeg" alt="Paul and Comfort" class="carousel-photo">
+                        <img src="assets/images/his1.jpeg" alt="Paul and Comfort" class="carousel-photo">
+
+                        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo">‹</button>
+                        <button class="carousel-btn carousel-next" type="button" aria-label="Next photo">›</button>
+                        <div class="carousel-dots"></div>
+
+                    </div>
                 </div>
             </div>
 
@@ -786,6 +753,16 @@
                         God faithfully guided our journey and
                         strengthened the promise between us.
                     </p>
+                    <div class="photo-carousel story-card-carousel" data-interval="6500">
+
+                        <img src="assets/images/ooo2.jpeg" alt="Paul and Comfort" class="carousel-photo active">
+                        <img src="assets/images/couple-closeup.jpeg" alt="Paul and Comfort" class="carousel-photo">
+
+                        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo">‹</button>
+                        <button class="carousel-btn carousel-next" type="button" aria-label="Next photo">›</button>
+                        <div class="carousel-dots"></div>
+
+                    </div>
                 </div>
             </div>
 
@@ -842,52 +819,24 @@
     </div>
 
 
-   <div class="gallery-grid">
+   <div class="photo-carousel gallery-carousel" data-interval="5500">
 
-    <!-- PHOTO 1 -->
-    <div class="gallery-item gallery-large">
-        <img
-            src="assets/images/som.jpeg"
-            alt="Paul and Comfort"
-        >
-    </div>
+        <img src="assets/images/som.jpeg" alt="Paul and Comfort" class="carousel-photo active">
+        <img src="assets/images/11.jpeg" alt="Paul and Comfort" class="carousel-photo">
+        <img src="assets/images/couple-formal.jpeg" alt="Paul and Comfort" class="carousel-photo">
+        <img src="assets/images/couple-closeup.jpeg" alt="Paul and Comfort" class="carousel-photo">
 
-    <!-- PHOTO 2 -->
-    <div class="gallery-item">
-        <img
-            src="assets/images/11.jpeg"
-            alt="Paul and Comfort"
-        >
-    </div>
-
-    <!-- PHOTO 3 -->
-    <div class="gallery-item">
-        <img
-            src="assets/images/couple-formal.jpeg"
-            alt="Paul and Comfort"
-        >
-    </div>
-
-    <!-- PHOTO 4 -->
-    <div class="gallery-item">
-        <img
-            src="assets/images/couple-closeup.jpeg"
-            alt="Paul and Comfort"
-        >
-    </div>
-
-    <!-- FUTURE PHOTO -->
-    <div class="gallery-item gallery-coming-soon">
-        <div class="gallery-placeholder">
+        <!-- Keep this last: it is the "coming soon" slide -->
+        <div class="carousel-photo carousel-slide-soon">
             <span>🌿</span>
-            <p>
-                More beautiful<br>
-                moments coming soon
-            </p>
+            <p>More beautiful<br>moments coming soon</p>
         </div>
-    </div>
 
-</div>
+        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-btn carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots"></div>
+
+    </div>
 
 
     <p class="gallery-note">

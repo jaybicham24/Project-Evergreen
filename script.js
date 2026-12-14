@@ -5,6 +5,47 @@
 
 
 // =========================================
+// SLOW PARALLAX BACKGROUND
+// Loads the whole image first, then it drifts
+// slower than the page as you scroll.
+// =========================================
+
+(function () {
+    const root = document.documentElement;
+    root.classList.add("bg-loading");
+
+    const img = new Image();
+    const reveal = () => root.classList.remove("bg-loading");
+    img.onload = reveal;
+    img.onerror = reveal;
+    img.src = "assets/images/sunset.jpeg";
+    setTimeout(reveal, 6000); // safety net
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let ticking = false;
+
+    function updateBackground() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        const travel = window.innerHeight * 0.4; // matches the extra 40vh in the CSS
+        root.style.setProperty("--bg-y", (-progress * travel) + "px");
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateBackground);
+        }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    updateBackground();
+})();
+
+// =========================================
 // COUNTDOWN
 // =========================================
 
@@ -546,7 +587,7 @@ if (guestbookForm) {
                 await supabaseClient
     .from("guest_activity")
     .insert({
-        guest_name: guestName,
+        guest_name: name,
         activity_type: "memory",
         activity_text: photoUrl
             ? " shared a photo memory 📸"
@@ -1563,53 +1604,87 @@ document.addEventListener("keydown", function (event) {
 
 });
 /* =========================================
-   PRELUDE PHOTO CAROUSELS
+   PHOTO CAROUSELS (prelude, story, gallery)
+   Add a photo = add one <img class="carousel-photo">.
+   Dots are created automatically.
    ========================================= */
 
 document.querySelectorAll(".photo-carousel").forEach((carousel) => {
 
     const photos = carousel.querySelectorAll(".carousel-photo");
-    const dots = carousel.querySelectorAll(".carousel-dot");
-    const nextBtn = carousel.querySelector(".carousel-next");
-    const prevBtn = carousel.querySelector(".carousel-prev");
-
     if (!photos.length) return;
 
+    const dotsBox = carousel.querySelector(".carousel-dots");
+    const nextBtn = carousel.querySelector(".carousel-next");
+    const prevBtn = carousel.querySelector(".carousel-prev");
+    const interval = parseInt(carousel.dataset.interval, 10) || 5000;
+
+    if (dotsBox) {
+        dotsBox.innerHTML = "";
+        photos.forEach(() => {
+            const dot = document.createElement("span");
+            dot.className = "carousel-dot";
+            dotsBox.appendChild(dot);
+        });
+    }
+
+    const dots = carousel.querySelectorAll(".carousel-dot");
     let current = 0;
+    let timer = null;
+    let paused = false;
 
     function showPhoto(index) {
-
         current = (index + photos.length) % photos.length;
-
-        photos.forEach((photo, i) => {
-            photo.classList.toggle("active", i === current);
-        });
-
-        dots.forEach((dot, i) => {
-            dot.classList.toggle("active", i === current);
-        });
+        photos.forEach((p, i) => p.classList.toggle("active", i === current));
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
     }
 
-    nextBtn?.addEventListener("click", (event) => {
-        event.stopPropagation();
-        showPhoto(current + 1);
-    });
-
-    prevBtn?.addEventListener("click", (event) => {
-        event.stopPropagation();
-        showPhoto(current - 1);
-    });
-
-    dots.forEach((dot, index) => {
-        dot.addEventListener("click", (event) => {
-            event.stopPropagation();
-            showPhoto(index);
-        });
-    });
-    // Auto-slide every 5 seconds
-    if (photos.length > 1) {
-        setInterval(() => {
-            showPhoto(current + 1);
-        }, 5000);
+    function startAuto() {
+        clearInterval(timer);
+        if (photos.length < 2) return;
+        timer = setInterval(() => {
+            if (!paused && !document.hidden) showPhoto(current + 1);
+        }, interval);
     }
+
+    function go(index) {
+        showPhoto(index);
+        startAuto();
+    }
+
+    if (photos.length < 2) {
+        if (nextBtn) nextBtn.style.display = "none";
+        if (prevBtn) prevBtn.style.display = "none";
+        if (dotsBox) dotsBox.style.display = "none";
+    }
+
+    nextBtn?.addEventListener("click", (e) => { e.stopPropagation(); go(current + 1); });
+    prevBtn?.addEventListener("click", (e) => { e.stopPropagation(); go(current - 1); });
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener("click", (e) => { e.stopPropagation(); go(i); });
+    });
+
+    // Swipe on phones
+    let startX = null;
+    carousel.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+        paused = true;
+    }, { passive: true });
+
+    carousel.addEventListener("touchend", (e) => {
+        if (startX !== null) {
+            const diff = e.changedTouches[0].clientX - startX;
+            if (Math.abs(diff) > 40) go(diff < 0 ? current + 1 : current - 1);
+        }
+        startX = null;
+        paused = false;
+    }, { passive: true });
+
+    // Pause while the mouse is over it
+    carousel.addEventListener("mouseenter", () => { paused = true; });
+    carousel.addEventListener("mouseleave", () => { paused = false; });
+
+    showPhoto(0);
+    startAuto();
 });
