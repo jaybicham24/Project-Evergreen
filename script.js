@@ -1665,6 +1665,15 @@ document.querySelectorAll(".photo-carousel").forEach((carousel) => {
         dot.addEventListener("click", (e) => { e.stopPropagation(); go(i); });
     });
 
+    // Tap / click a photo to view it full screen
+    carousel.addEventListener("click", (e) => {
+        if (e.target.closest(".carousel-btn, .carousel-dots")) return;
+        const images = Array.from(photos).filter((p) => p.tagName === "IMG");
+        const idx = images.indexOf(photos[current]);
+        if (idx === -1) return;
+        openLightbox(images, idx, (img) => go(Array.from(photos).indexOf(img)));
+    });
+
     // Swipe on phones
     let startX = null;
     carousel.addEventListener("touchstart", (e) => {
@@ -1688,3 +1697,93 @@ document.querySelectorAll(".photo-carousel").forEach((carousel) => {
     showPhoto(0);
     startAuto();
 });
+
+
+// =========================================
+// FULL-SCREEN PHOTO VIEWER (carousel photos)
+// =========================================
+
+const lightbox = document.createElement("div");
+lightbox.className = "lightbox";
+lightbox.id = "photoLightbox";
+lightbox.setAttribute("role", "dialog");
+lightbox.setAttribute("aria-modal", "true");
+lightbox.setAttribute("aria-label", "Photo viewer");
+lightbox.innerHTML = `
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img class="lightbox-img" alt="">
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+    <div class="lightbox-count"></div>
+`;
+document.body.appendChild(lightbox);
+
+const lbImg = lightbox.querySelector(".lightbox-img");
+const lbCount = lightbox.querySelector(".lightbox-count");
+const lbPrev = lightbox.querySelector(".lightbox-prev");
+const lbNext = lightbox.querySelector(".lightbox-next");
+
+let lbImages = [];
+let lbIndex = 0;
+let lbOnClose = null;
+
+function lbShow(index) {
+    lbIndex = (index + lbImages.length) % lbImages.length;
+    const img = lbImages[lbIndex];
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || "";
+    lbCount.textContent = lbImages.length > 1 ? (lbIndex + 1) + " / " + lbImages.length : "";
+
+    // preload neighbours so swiping feels instant
+    [lbIndex + 1, lbIndex - 1].forEach((i) => {
+        const n = lbImages[(i + lbImages.length) % lbImages.length];
+        if (n) new Image().src = n.src;
+    });
+}
+
+function openLightbox(images, index, onClose) {
+    lbImages = images;
+    lbOnClose = onClose || null;
+    const single = images.length < 2;
+    lbPrev.style.display = single ? "none" : "";
+    lbNext.style.display = single ? "none" : "";
+    lbShow(index);
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+    if (!lightbox.classList.contains("open")) return;
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lbOnClose) lbOnClose(lbImages[lbIndex]);
+}
+
+lbPrev.addEventListener("click", (e) => { e.stopPropagation(); lbShow(lbIndex - 1); });
+lbNext.addEventListener("click", (e) => { e.stopPropagation(); lbShow(lbIndex + 1); });
+lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+
+// click the dark area to close (clicking the photo itself does nothing)
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") lbShow(lbIndex + 1);
+    if (e.key === "ArrowLeft") lbShow(lbIndex - 1);
+});
+
+// swipe left / right on phones
+let lbStartX = null;
+lightbox.addEventListener("touchstart", (e) => {
+    lbStartX = e.touches[0].clientX;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", (e) => {
+    if (lbStartX === null) return;
+    const diff = e.changedTouches[0].clientX - lbStartX;
+    if (Math.abs(diff) > 50) lbShow(diff < 0 ? lbIndex + 1 : lbIndex - 1);
+    lbStartX = null;
+}, { passive: true });

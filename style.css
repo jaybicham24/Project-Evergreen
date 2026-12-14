@@ -1872,3 +1872,82 @@ body::after{
 
 /* Lighter "Scroll to discover" text */
 .home-scroll { color: #FFF9F3; text-shadow: 0 1px 6px rgba(78, 52, 46, 0.35); }
+
+/* =========================================
+   FULL-SCREEN PHOTO VIEWER
+   ========================================= */
+
+.photo-carousel { cursor: zoom-in; }
+.photo-carousel .carousel-btn,
+.photo-carousel .carousel-dot { cursor: pointer; }
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(28, 17, 13, 0.94);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-img {
+    max-width: 94vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 249, 243, 0.35);
+    border-radius: 50%;
+    background: rgba(255, 249, 243, 0.12);
+    color: #FFF9F3;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    background: rgba(255, 249, 243, 0.28);
+}
+
+.lightbox-close { top: 18px; right: 18px; }
+.lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+.lightbox-count {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 249, 243, 0.85);
+    font-size: .75rem;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+    .lightbox-nav { width: 40px; height: 40px; }
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+}
