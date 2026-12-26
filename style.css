@@ -1951,3 +1951,119 @@ body::after{
     .lightbox-prev { left: 8px; }
     .lightbox-next { right: 8px; }
 }
+
+/* =========================================
+   DOWNLOAD THE PROGRAMME CARD
+   ========================================= */
+
+.programme-download {
+    position: relative;
+    max-width: 850px;
+    margin: 34px auto 0;
+    padding: 30px 32px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    background: linear-gradient(135deg, rgba(255, 250, 245, .86), rgba(246, 222, 208, .78));
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow), inset 0 1px rgba(255, 255, 255, .85);
+    backdrop-filter: blur(14px);
+    overflow: hidden;
+}
+
+.programme-download::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed rgba(212, 175, 55, .45);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.programme-download > * { position: relative; z-index: 2; }
+
+.programme-download-icon {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(247, 224, 210, .9);
+    border: 1px solid rgba(212, 175, 55, .55);
+    font-size: 1.7rem;
+}
+
+.programme-download-text { flex: 1 1 auto; }
+
+.programme-download-text h3 {
+    font: 500 1.8rem 'Cormorant Garamond', serif;
+    color: var(--coffee);
+    margin: 2px 0 6px;
+}
+
+.programme-download-text p {
+    margin: 0;
+    max-width: 420px;
+    color: var(--mocha);
+    font-size: .82rem;
+    line-height: 1.8;
+}
+
+.programme-download-actions {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--burnt-orange), var(--terracotta));
+    color: #fff;
+    text-decoration: none;
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(198, 93, 30, .32);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.download-btn svg { transition: transform .3s ease; }
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(198, 93, 30, .42);
+}
+
+.download-btn:hover svg { transform: translateY(3px); }
+
+.download-link {
+    color: var(--mocha);
+    font-size: .68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212, 175, 55, .7);
+    padding-bottom: 2px;
+    transition: color .3s ease;
+}
+
+.download-link:hover { color: var(--burnt-orange); }
+
+@media (max-width: 700px) {
+    .programme-download {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 22px;
+    }
+    .programme-download-text p { margin: 0 auto; }
+}
